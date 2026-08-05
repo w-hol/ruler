@@ -293,12 +293,16 @@ function drawRuler(canvas, cssPpi) {
   canvas.height = Math.max(1, Math.round(height * backingRatio));
 
   const context = canvas.getContext("2d");
+  const colors = getComputedStyle(canvas);
+  const paper = colors.getPropertyValue("--paper").trim();
+  const ink = colors.getPropertyValue("--ruler-ink").trim();
+  const muted = colors.getPropertyValue("--muted").trim();
   context.setTransform(backingRatio, 0, 0, backingRatio, 0, 0);
   context.clearRect(0, 0, width, height);
-  context.fillStyle = "#fffdf7";
+  context.fillStyle = paper;
   context.fillRect(0, 0, width, height);
-  context.strokeStyle = "#22221e";
-  context.fillStyle = "#22221e";
+  context.strokeStyle = ink;
+  context.fillStyle = ink;
   context.lineWidth = 1;
   context.font = "600 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
 
@@ -340,7 +344,7 @@ function drawRuler(canvas, cssPpi) {
     }
   }
 
-  context.fillStyle = "#68675f";
+  context.fillStyle = muted;
   context.font = "700 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
   context.textAlign = "right";
   context.fillText("INCHES", width - 9, 19);
@@ -488,6 +492,7 @@ function startApp() {
   window.addEventListener("resize", scheduleRefresh);
   window.addEventListener("orientationchange", scheduleRefresh);
   window.visualViewport?.addEventListener("resize", scheduleRefresh);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
 
   render();
 }
