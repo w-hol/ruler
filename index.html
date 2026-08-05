@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e9">
+    <meta
+      name="description"
+      content="A screen ruler with device detection, diagonal sizing, and bank-card calibration."
+    >
+    <title>Screen Ruler</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Physical measurement</p>
+        <h1>Screen Ruler</h1>
+      </div>
+      <p class="intro">Place an object against the ruler. Confirm the display first for reliable measurements.</p>
+    </header>
+
+    <main>
+      <section class="ruler-section" aria-labelledby="ruler-heading">
+        <h2 id="ruler-heading" class="visually-hidden">To-scale ruler</h2>
+        <canvas id="ruler" height="190" role="img">
+          A horizontal ruler with inches above and centimetres below.
+        </canvas>
+
+        <div class="ruler-toolbar">
+          <div class="reading" aria-live="polite">
+            <span id="status-badge" class="status status--needs">Needs setup</span>
+            <span id="display-label">Checking this display…</span>
+          </div>
+          <button
+            id="change-device"
+            class="button button--primary"
+            type="button"
+            aria-haspopup="dialog"
+          >
+            Change device
+          </button>
+        </div>
+        <p id="ruler-summary" class="ruler-summary" aria-live="polite"></p>
+      </section>
+
+      <section class="instructions" aria-labelledby="use-heading">
+        <h2 id="use-heading">Before measuring</h2>
+        <div class="instruction-grid">
+          <div>
+            <span aria-hidden="true">1</span>
+            <p>Check the detected device or choose the screen diagonal.</p>
+          </div>
+          <div>
+            <span aria-hidden="true">2</span>
+            <p>For best accuracy, match the calibration card to a real bank card.</p>
+          </div>
+          <div>
+            <span aria-hidden="true">3</span>
+            <p>Measure from the left edge. Browser controls do not affect the horizontal scale.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-form">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">Display setup</p>
+            <h2 id="settings-title">Set the ruler scale</h2>
+          </div>
+          <button class="icon-button" value="close" aria-label="Close display settings">×</button>
+        </header>
+
+        <div class="dialog-body">
+          <section aria-labelledby="device-heading">
+            <h3 id="device-heading">Choose a device or size</h3>
+            <label for="display-choice">Known devices and common diagonals</label>
+            <select id="display-choice">
+              <option value="">Select a display…</option>
+            </select>
+
+            <div class="custom-size">
+              <label for="custom-diagonal">Custom diagonal</label>
+              <div class="input-with-unit">
+                <input
+                  id="custom-diagonal"
+                  type="number"
+                  min="3"
+                  max="100"
+                  step="0.1"
+                  inputmode="decimal"
+                  placeholder="e.g. 27"
+                >
+                <span>inches</span>
+              </div>
+              <button id="apply-custom" class="button" type="button">Use custom size</button>
+              <p id="custom-error" class="field-error" role="alert"></p>
+            </div>
+          </section>
+
+          <section class="calibration" aria-labelledby="calibration-heading">
+            <div>
+              <h3 id="calibration-heading">Fine-tune with a bank card</h3>
+              <p id="card-instruction" class="section-copy">
+                Adjust the outline until it matches a standard bank card held against the screen.
+              </p>
+            </div>
+
+            <div id="card-stage" class="card-stage">
+              <div id="card-outline" class="card-outline" aria-hidden="true">
+                <span>Bank card</span>
+              </div>
+            </div>
+
+            <label for="card-scale">Card outline size</label>
+            <input id="card-scale" type="range" min="50" max="200" step="0.1" value="100">
+            <div class="calibration-actions">
+              <button id="reset-card" class="button" type="button">Reset outline</button>
+              <button id="apply-card" class="button button--primary" type="button">Use this calibration</button>
+            </div>
+          </section>
+
+          <section class="accuracy-note" aria-labelledby="accuracy-heading">
+            <h3 id="accuracy-heading">Why setup matters</h3>
+            <p>
+              Browsers report screen pixels, not dependable physical dimensions. Device matching is an estimate;
+              card calibration is the most reliable option.
+            </p>
+          </section>
+        </div>
+
+        <footer class="dialog-footer">
+          <button id="reset-auto" class="text-button" type="button">Reset to automatic detection</button>
+          <button class="button" value="close">Done</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">JavaScript is required to calculate the physical ruler scale.</p>
+    </noscript>
+
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
